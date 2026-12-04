@@ -11,16 +11,21 @@ assets = {
  'treatment':'radiotherapy-room.webp',
  'hope':'family-support.webp',
  'radcare':'radiotherapy-room.webp',
+ 'real_treatment':'elekta-radiotherapy-treatment-room.jpg',
+ 'real_reception':'limpopo-oncology-clinic-reception-waiting-area.jpg',
 }
 asset_out = out / 'assets'
 asset_out.mkdir(parents=True, exist_ok=True)
 for source in Path('assets/site-photography').glob('*.webp'):
     copy2(source, asset_out / source.name)
+for source in Path('assets/branding/real-photos').glob('*.jpg'):
+    copy2(source, asset_out / source.name)
 for old in Path('assets/branding/website-highlights').glob('*.jpg'):
     (asset_out / old.name).unlink(missing_ok=True)
 
 def art(name, alt, priority=False):
-    return f'<img src="/assets/{assets[name]}" alt="{escape(alt)}" width="1672" height="940" {"fetchpriority=high" if priority else "loading=lazy"}>'
+    width, height = {'real_treatment': (800, 565), 'real_reception': (480, 640)}.get(name, (1672, 940))
+    return f'<img src="/assets/{assets[name]}" alt="{escape(alt)}" width="{width}" height="{height}" {"fetchpriority=high" if priority else "loading=lazy"}>'
 
 def button(label, href, quiet=False):
     return f'<a class="button {"quiet" if quiet else ""}" href="{href}">{label}</a>'
@@ -55,7 +60,7 @@ page('', 'Cancer care in Polokwane', 'Specialist cancer care in Polokwane, Limpo
 
 page('care','Care and treatment','Chemotherapy and radiotherapy information at Limpopo Oncology Clinic', f'''
 {intro('Care and treatment','Understanding your treatment','Your team will explain the plan recommended for you and give you room to ask questions.')}
-{banner('treatment','Modern radiotherapy treatment room',True)}
+{banner('real_treatment','Elekta radiotherapy treatment room',True)}
 <section class="shell section narrow"><article id="consultation"><p class="eyebrow">Your care plan</p><h2>A conversation comes first</h2><p>At a consultation, your oncology team reviews the information available about your cancer and discusses the purpose of treatment. The team can explain what each option involves and how you will be supported. Bring a list of questions and ask which details you should share before treatment starts.</p></article><article id="chemotherapy"><p class="eyebrow">Medicine-based treatment</p><h2>Chemotherapy</h2><p>Chemotherapy uses medicines to treat cancer. The medicines, schedule and route of treatment depend on your individual care plan. Ask your team how often you will visit, what side effects to watch for and which number to call if a concern arises between appointments.</p></article><article id="radiotherapy"><p class="eyebrow">Radiation treatment</p><h2>Radiotherapy</h2><p>Radiotherapy uses carefully controlled radiation to treat cancer. External-beam treatment directs radiation from a machine outside the body. Your team will explain how your treatment is planned, how many visits are expected and any instructions for each appointment.</p><a class="text-link" href="/radcare/">Explore Radcare Linx</a></article></section>
 ''')
 
@@ -68,7 +73,7 @@ page('patients','Patient information','First visit, referral and medical aid gui
 
 page('clinic','Our clinic','Learn about Limpopo Oncology Clinic in Polokwane and its clinical team',f'''
 {intro('Our clinic','A welcoming place for your care','Limpopo Oncology Clinic provides chemotherapy and radiotherapy in central Polokwane.')}
-{banner('reception','Welcoming reception lounge',True)}
+{banner('real_reception','Limpopo Oncology Clinic reception and waiting area',True)}
 <section class="shell section split"><div><p class="eyebrow">Our approach</p><h2>People behind the care</h2><p>Our published team profile names radiation oncologists Dr Tumelo Moyaba and Dr Ndivhuwo Dzivhani as clinic partners. The wider team includes chemotherapy nurses, radiation therapists and support staff.</p><p>We aim to make every step easier to understand, from discussing a care plan to preparing for treatment visits.</p></div><div class="soft-panel"><h3>Find us in Polokwane</h3><p>80 Burger Street<br>Polokwane Central, Limpopo</p>{button('Contact the clinic','/contact/')}</div></section>
 <section class="lavender section"><div class="shell"><p class="eyebrow">Our specialists</p><h2>Meet the doctors</h2><div class="cards two"><div><span>Dr Ndivhuwo Dzivhani</span><p>Radiation oncologist and clinic partner. Her published profile lists specialist training in radiation oncology and introductory palliative care training.</p></div><div><span>Dr Tumelo Moyaba</span><p>Radiation oncologist and clinic partner. His published profile lists specialist radiation oncology training completed in 2014.</p></div></div></div></section>
 ''')
