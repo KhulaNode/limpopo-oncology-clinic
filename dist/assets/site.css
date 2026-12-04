@@ -32,3 +32,6 @@ figure{margin:0;position:relative}
   .mobile-hero-intro .button{width:100%}
 }
 .site-header{background:#fff}
+
+/* Keep the people in the two home page photographs in frame. */
+.split figure img,.image-callout figure img{object-position:right center}
