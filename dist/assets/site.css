@@ -16,7 +16,7 @@ figure{margin:0;position:relative}
 @media(max-width:680px){.header-inner{gap:.5rem}.site-header .site-name img{width:clamp(158px,45vw,205px)}.site-footer .site-name img{width:220px}.radcare-logo{width:min(100%,320px)}}
 .mobile-hero-intro{display:none}
 
-/* The mobile photograph stays unobstructed; supporting copy follows on white. */
+/* Keep mobile supporting copy in the light side of the image. */
 @media(max-width:680px){
   .hero{display:block;min-height:clamp(440px,60svh,560px);background:#fffaf9}
   .hero-photos{position:absolute;inset:0;height:100%;z-index:-2}
@@ -25,9 +25,10 @@ figure{margin:0;position:relative}
   .hero-inner{position:relative;min-height:inherit;display:flex;align-items:flex-start;padding-block:3.2rem 2rem}
   .hero-copy{max-width:32rem}
   .hero h1{font-size:clamp(3.7rem,13vw,5.8rem);max-width:11ch}
-  .hero-copy>p:not(.eyebrow),.hero-copy>.actions{display:none}
-  .mobile-hero-intro{display:block;background:#fff;padding-block:2rem 2.6rem;border-bottom:1px solid var(--line)}
-  .mobile-hero-intro p{max-width:33ch;color:var(--purple-dark);font:400 1.35rem/1.42 var(--serif)}
-  .mobile-hero-intro .actions{display:grid;gap:.75rem;margin-top:1.5rem}
+  .hero-copy>p:not(.eyebrow){display:block;max-width:min(58vw,24ch);margin-top:1.5rem;color:var(--purple-dark);font-size:1.05rem;line-height:1.42;text-wrap:balance;text-shadow:0 1px 6px #fff}
+  .hero-copy>.actions{display:none}
+  .mobile-hero-intro{display:block;background:#fff;padding-block:1.2rem 2rem;border-bottom:1px solid var(--line)}
+  .mobile-hero-intro .actions{display:grid;gap:.75rem;margin-top:0}
   .mobile-hero-intro .button{width:100%}
 }
+.site-header{background:#fff}
