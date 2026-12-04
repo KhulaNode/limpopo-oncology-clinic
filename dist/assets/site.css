@@ -35,3 +35,20 @@ figure{margin:0;position:relative}
 
 /* Keep the people in the two home page photographs in frame. */
 .split figure img,.image-callout figure img{object-position:right center}
+
+/* Give Radcare its own orange identity across the page. */
+.radcare-page{--purple:#ad410c;--purple-dark:#81330d;--paper:#fff9f5;--peach:#fff0e5;--line:#ebc9b2;--ink:#342b27;--muted:#68554c}
+.radcare-page .site-header{border-bottom:3px solid #ee6726}
+.radcare-page .eyebrow,.radcare-page .eyebrow.orange{color:#a43a07}
+.radcare-page h1,.radcare-page h2,.radcare-page h3{color:#a43d0b}
+.radcare-page .button,.radcare-page .radcare-opening .button{background:#ac400b;border-color:#ac400b;color:#fff}
+.radcare-page .button:hover,.radcare-page .radcare-opening .button:hover{background:#7b2d08}
+.radcare-page .button.quiet,.radcare-page .radcare-opening .button.quiet{background:#fff;color:#9d3a0b;border-color:#ba4b15}
+.radcare-page .button.quiet:hover,.radcare-page .radcare-opening .button.quiet:hover{background:#fff0e5}
+.radcare-page .text-link{color:#a43d0b}
+.radcare-page .peach{background:linear-gradient(160deg,#fff9f4,#ffe4cf)}
+.radcare-page .soft-panel{background:#fffaf6;border-color:#e9c3a9;box-shadow:0 16px 40px #ae4b1210}
+.radcare-page .site-footer{background:#ffe8d7;border-top:3px solid #ed6726}
+.radcare-page .site-footer .site-name{background:#fff;padding:.55rem}
+.radcare-page .site-footer a:not(.site-name){color:#8d350b}
+.radcare-page .footer-bottom{border-color:#e5baa0}
