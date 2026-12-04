@@ -13,3 +13,16 @@ navigation.addEventListener('click', event => {
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') menuButton.setAttribute('aria-expanded', 'false');
 });
+
+const gallery = document.querySelector('[data-fade-gallery]');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+if (gallery && !reducedMotion.matches) {
+  const slides = [...gallery.querySelectorAll('.hero-slide')];
+  let active = 0;
+  window.setInterval(() => {
+    if (document.hidden) return;
+    slides[active].classList.remove('is-active');
+    active = (active + 1) % slides.length;
+    slides[active].classList.add('is-active');
+  }, 6500);
+}
