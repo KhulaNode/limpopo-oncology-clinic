@@ -35,8 +35,8 @@ def page(slug, title, description, content):
     links = ''.join(f'<a href="{url}"{(" aria-current=page" if url==current else "")}>{label}</a>' for label,url in nav)
     is_radcare = slug == 'radcare'
     brand_name = 'Radcare Linx Radiotherapy Centre' if is_radcare else 'Limpopo Oncology Clinic'
-    brand_file = 'radcare-logo-campaign.webp' if is_radcare else 'clinic-logo-campaign.webp'
-    brand_width, brand_height = (510, 175) if is_radcare else (625, 170)
+    brand_file = 'radcare-logo-original-white.webp' if is_radcare else 'clinic-logo-campaign.webp'
+    brand_width, brand_height = (1280, 427) if is_radcare else (625, 170)
     brand_href = '/radcare/' if is_radcare else '/'
     footer_line = 'Radiotherapy care in Polokwane' if is_radcare else 'Care and treatment in Polokwane'
     theme_color = '#fff2e9' if is_radcare else '#f8f5fb'
@@ -88,7 +88,7 @@ page('clinic','Our clinic','Learn about Limpopo Oncology Clinic in Polokwane and
 
 page('radcare','Radcare Linx Radiotherapy Centre','Learn about Radcare Linx Radiotherapy Centre in Polokwane',f'''
 {banner('radcare','Radiotherapy treatment room',True)}
-<section class="shell opening radcare-opening"><div><img class="radcare-logo" src="/assets/radcare-logo-campaign.webp" alt="Radcare Linx Radiotherapy Centre" width="510" height="175"><h1>Radiotherapy closer to home</h1></div><div><p>Radcare Linx Radiotherapy Centre brings a dedicated space for radiotherapy to Polokwane. Your oncology team can explain whether radiotherapy is part of your care plan and what to expect at the centre.</p><div class="actions">{button('Read about radiotherapy','/care/#radiotherapy')}{button('Ask about an appointment','/contact/',True)}</div></div></section>
+<section class="shell opening radcare-opening"><div><img class="radcare-logo" src="/assets/radcare-logo-original-white.webp" alt="Radcare Linx Radiotherapy Centre" width="1280" height="427"><h1>Radiotherapy closer to home</h1></div><div><p>Radcare Linx Radiotherapy Centre brings a dedicated space for radiotherapy to Polokwane. Your oncology team can explain whether radiotherapy is part of your care plan and what to expect at the centre.</p><div class="actions">{button('Read about radiotherapy','/care/#radiotherapy')}{button('Ask about an appointment','/contact/',True)}</div></div></section>
 <section class="peach section"><div class="shell split"><div><p class="eyebrow orange">Treatment technology</p><h2>Elekta Harmony Pro</h2><p>The centre has launched an Elekta Harmony Pro linear accelerator for external-beam radiotherapy. A linear accelerator directs carefully controlled radiation toward the treatment area. Your team will explain how it is used in your individual plan.</p></div><div class="soft-panel"><h3>Before your first visit</h3><p>Ask your team to confirm the location, arrival time and any preparation instructions for your radiotherapy appointments.</p><a class="text-link" href="/patients/">Patient information</a></div></div></section>
 ''')
 
