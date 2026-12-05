@@ -3,7 +3,7 @@ services:
     build: .
     image: limpopo-oncology-clinic:local
     ports:
-      - "${PORT:-8080}:8080"
+      - "8080"
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "wget", "-Y", "off", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
