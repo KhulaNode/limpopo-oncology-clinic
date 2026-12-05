@@ -16,6 +16,8 @@ assets = {
 }
 asset_out = out / 'assets'
 asset_out.mkdir(parents=True, exist_ok=True)
+for name in ('site.css', 'site.js'):
+    copy2(Path('assets') / name, asset_out / name)
 for source in Path('assets/site-photography').glob('*.webp'):
     copy2(source, asset_out / source.name)
 copy2(Path('assets/site-photography/favicon.png'), asset_out / 'favicon.png')
